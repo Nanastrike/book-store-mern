@@ -3,11 +3,22 @@ import { Link } from 'react-router-dom'
 import { HiBars3 } from "react-icons/hi2";
 import { CiSearch } from "react-icons/ci";
 import { FaRegUserCircle } from "react-icons/fa";
-import { FaHeart } from "react-icons/fa6";
+import { FaRegHeart } from "react-icons/fa";
 import { FiShoppingCart } from "react-icons/fi";
+import avatarImg from "../assets/avatar.png"
+import { useState } from "react";
 
+const navigation = [
+    { name: 'Dashboard', href: "/dashboard" },
+    { name: 'Orders', href: "/order" },
+    { name: 'Cart Page', href: "/cart" },
+    { name: 'CheckOut', href: "/checkout" },
+]
 
 const Navbar = () => {
+    const currentUser = true;
+    const [isDropdownopen, setIsDropdownopen] = useState(false);
+
     return (
         <header className='max-w-screen-2xl mx-auto px-4 py-6'>
             <nav className='flex justify-between items-center'>
@@ -25,13 +36,23 @@ const Navbar = () => {
 
                 {/*right side*/}
                 <div className='relative flex items-center md:space-x-3 space-x-2'>
-                    <FaRegUserCircle className='size-6 ' />
+                    <div>
+                        {
+                            currentUser ? <>
+                                <button onClick={() => setIsDropdownopen(!isDropdownopen)}>
+                                    <img src={avatarImg} alt='' className={`size-7 rounded-full ${currentUser ? 'ring-2 ring-blue-500' : ''}`} />
+                                </button>
+                                {/* show dropdowns */}
+                            </> : <Link to="/login"><FaRegUserCircle className='size-6 ' /></Link>
+                        }
+                    </div>
+
                     <button className='hidden sm:block'>
-                        <FaHeart className='size-6 ' />
+                        <FaRegHeart className='size-6 ' />
                     </button>
                     <Link to="/cart" className='bg-primary p-1 sm:px-5 px-2 flex item-center'>
-                    <FiShoppingCart className='size-6 '/>
-                    <span className='text-sm font-semibold sm:ml-1'>0</span>
+                        <FiShoppingCart className='size-6 ' />
+                        <span className='text-sm font-semibold sm:ml-1'>0</span>
                     </Link>
                 </div>
             </nav>
