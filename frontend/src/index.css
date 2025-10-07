@@ -5,4 +5,21 @@
     --color-secondary: #0D0842;
     --color-blackBG: #f3f3f3;
     --color-favorite: #ff5841;
+    /* 自定义字体 */
+    --font-family-primary: "Montserrat", sans-serif;
+    --font-family-secondary: "Nunito", sans-serif;
+}
+
+/* 应用默认字体 */
+body {
+    font-family: var(--font-family-primary);
+}
+
+/* 创建字体工具类 */
+.font-primary {
+    font-family: var(--font-family-primary);
+}
+
+.font-secondary {
+    font-family: var(--font-family-secondary);
 }
