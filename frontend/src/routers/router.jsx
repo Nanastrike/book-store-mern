@@ -1,5 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import App from "../App";
+import Home from '../pages/home/Home'
 
 const router = createBrowserRouter([
     {
@@ -7,8 +8,8 @@ const router = createBrowserRouter([
         element:<App/>,
         children:[
             {
-                path:"/home",
-                element:<h1>Home</h1>
+                path:"/",
+                element:<Home/>,
             },
             {
                 path:"/orders",

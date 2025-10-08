@@ -10,7 +10,7 @@ import { useState } from "react";
 
 const navigation = [
     { name: 'Dashboard', href: "/dashboard" },
-    { name: 'Orders', href: "/order" },
+    { name: 'Orders', href: "/orders" },
     { name: 'Cart Page', href: "/cart" },
     { name: 'CheckOut', href: "/checkout" },
 ]
@@ -36,13 +36,31 @@ const Navbar = () => {
 
                 {/*right side*/}
                 <div className='relative flex items-center md:space-x-3 space-x-2'>
-                    <div>
+                    <div className=''>
                         {
                             currentUser ? <>
                                 <button onClick={() => setIsDropdownopen(!isDropdownopen)}>
                                     <img src={avatarImg} alt='' className={`size-7 rounded-full ${currentUser ? 'ring-2 ring-blue-500' : ''}`} />
                                 </button>
+
                                 {/* show dropdowns */}
+                                {
+                                    isDropdownopen && (
+                                        <div className='absolute right-0 mt-2 w-48 bg-white shadow-lg rounded-md z-40'>
+                                            <ul className='py-2'>
+                                                {
+                                                    navigation.map((item)=>(
+                                                        <li key={item.name} onClick={()=>setIsDropdownopen(false)}>
+                                                            <Link to={item.href} className='block px-4 py-2 text-sm hover:bg-gray-100'>
+                                                                {item.name}
+                                                            </Link>
+                                                        </li>
+                                                    ))
+                                                }
+                                            </ul>
+                                        </div>
+                                    )
+                                }
                             </> : <Link to="/login"><FaRegUserCircle className='size-6 ' /></Link>
                         }
                     </div>
