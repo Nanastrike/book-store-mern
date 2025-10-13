@@ -13,7 +13,7 @@ import { Navigation, Pagination } from 'swiper/modules';
 const categories = ['Choose a genre', 'Business', 'Fiction', 'Horror', 'Adventure']
 const TopSellers = () => {
     const [books, setBooks] = useState([]);
-    const [seletedCategory, setSeletedCategory] = useState("");
+    const [seletedCategory, setSeletedCategory] = useState("Choose a genre");
 
 
     useEffect(() => {
